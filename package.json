@@ -1,0 +1,15 @@
+{
+  "name": "gtm-container-audit",
+  "version": "1.0.0",
+  "description": "Audit automatique d'un export JSON de conteneur Google Tag Manager (doublons, déclencheurs inutilisés, nommage) avec résumé IA optionnel.",
+  "main": "src/audit.js",
+  "bin": { "gtm-audit": "bin/gtm-audit.js" },
+  "scripts": {
+    "test": "node --test test/audit.test.js",
+    "demo": "node bin/gtm-audit.js examples/container-export.json --md examples/sample-report.md"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["google-tag-manager", "gtm", "audit", "analytics", "ga4", "tracking", "data-quality"],
+  "author": "Yasmine Makia",
+  "license": "MIT"
+}
