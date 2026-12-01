@@ -1,0 +1,63 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-11-28 10:12:44",
+  "containerVersion": {
+    "path": "accounts/600000001/containers/100000001/versions/0",
+    "accountId": "600000001",
+    "containerId": "100000001",
+    "containerVersionId": "0",
+    "container": { "accountId": "600000001", "containerId": "100000001", "name": "demo-ecommerce.fr", "publicId": "GTM-DEMO123", "usageContext": ["WEB"] },
+    "tag": [
+      { "tagId": "1", "name": "GA4 - Config - Main", "type": "googtag",
+        "parameter": [{ "type": "template", "key": "tagId", "value": "G-ABC123XYZ9" }],
+        "firingTriggerId": ["2147479553"] },
+      { "tagId": "2", "name": "GA4 - Event - Add to cart", "type": "gaawe",
+        "parameter": [{ "type": "template", "key": "eventName", "value": "add_to_cart" },
+                      { "type": "template", "key": "measurementIdOverride", "value": "G-ABC123XYZ9" }],
+        "firingTriggerId": ["10"] },
+      { "tagId": "3", "name": "GA4 - Event - Add to cart (copy)", "type": "gaawe",
+        "parameter": [{ "type": "template", "key": "measurementIdOverride", "value": "G-ABC123XYZ9" },
+                      { "type": "template", "key": "eventName", "value": "add_to_cart" }],
+        "firingTriggerId": ["10"] },
+      { "tagId": "4", "name": "GA4 - Event - Purchase", "type": "gaawe",
+        "parameter": [{ "type": "template", "key": "eventName", "value": "purchase" },
+                      { "type": "template", "key": "measurementIdOverride", "value": "G-ABC123XYZ9" },
+                      { "type": "template", "key": "value", "value": "{{DLV - ecommerce.value}}" }],
+        "firingTriggerId": ["11"] },
+      { "tagId": "5", "name": "ga4 event purchase backup", "type": "gaawe",
+        "parameter": [{ "type": "template", "key": "eventName", "value": "purchase" },
+                      { "type": "template", "key": "measurementIdOverride", "value": "G-OLD999TEST" }],
+        "firingTriggerId": ["11"] },
+      { "tagId": "6", "name": "UA - Pageview", "type": "ua",
+        "parameter": [{ "type": "template", "key": "trackingId", "value": "UA-1234567-1" }],
+        "firingTriggerId": ["2147479553"], "paused": true },
+      { "tagId": "7", "name": "Untitled tag", "type": "html",
+        "parameter": [{ "type": "template", "key": "html", "value": "<script>document.write('<img src=\"https://px.example.com/p.gif\">')</script>" }],
+        "firingTriggerId": ["2147479553"] },
+      { "tagId": "8", "name": "Ads - Conversion - Lead", "type": "awct",
+        "parameter": [{ "type": "template", "key": "conversionId", "value": "123456789" },
+                      { "type": "template", "key": "conversionLabel", "value": "AbC-dEfG" }] },
+      { "tagId": "9", "name": "Conversion Linker", "type": "gclidw", "parameter": [], "firingTriggerId": ["2147479553"] }
+    ],
+    "trigger": [
+      { "triggerId": "10", "name": "CE - add_to_cart", "type": "CUSTOM_EVENT",
+        "customEventFilter": [{ "type": "EQUALS", "parameter": [{ "type": "template", "key": "arg0", "value": "{{_event}}" }, { "type": "template", "key": "arg1", "value": "add_to_cart" }] }] },
+      { "triggerId": "11", "name": "CE - purchase", "type": "CUSTOM_EVENT",
+        "customEventFilter": [{ "type": "EQUALS", "parameter": [{ "type": "template", "key": "arg0", "value": "{{_event}}" }, { "type": "template", "key": "arg1", "value": "purchase" }] }] },
+      { "triggerId": "12", "name": "Click - CTA Hero", "type": "LINK_CLICK",
+        "filter": [{ "type": "CONTAINS", "parameter": [{ "type": "template", "key": "arg0", "value": "{{Click Classes}}" }, { "type": "template", "key": "arg1", "value": "cta-hero" }] }] },
+      { "triggerId": "13", "name": "form submit test", "type": "FORM_SUBMISSION" },
+      { "triggerId": "14", "name": "CE - Purchase", "type": "CUSTOM_EVENT" }
+    ],
+    "variable": [
+      { "variableId": "20", "name": "DLV - ecommerce.value", "type": "v",
+        "parameter": [{ "type": "integer", "key": "dataLayerVersion", "value": "2" }, { "type": "template", "key": "name", "value": "ecommerce.value" }] },
+      { "variableId": "21", "name": "DLV - user_id", "type": "v",
+        "parameter": [{ "type": "integer", "key": "dataLayerVersion", "value": "2" }, { "type": "template", "key": "name", "value": "user_id" }] },
+      { "variableId": "22", "name": "Const - GA4 ID", "type": "c",
+        "parameter": [{ "type": "template", "key": "value", "value": "G-ABC123XYZ9" }] },
+      { "variableId": "23", "name": "variable 2", "type": "jsm",
+        "parameter": [{ "type": "template", "key": "javascript", "value": "function(){return 1;}" }] }
+    ]
+  }
+}
