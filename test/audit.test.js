@@ -53,3 +53,17 @@ test('normalizeParams est insensible à l\'ordre', () => {
   const a = normalizeParams([{ type: 'template', key: 'b', value: '2' }, { type: 'template', key: 'a', value: '1' }]);
   assert.strictEqual(JSON.stringify(a), JSON.stringify({ a: '1', b: '2' }));
 });
+
+test('ne confond pas deux balises dont seuls les paramètres d\'événement diffèrent (format des vrais exports)', () => {
+  const tag = (id, name) => ({
+    tagId: id, name: `GA4 - Event - ${id}`, type: 'gaawe', firingTriggerId: ['10'],
+    parameter: [
+      { type: 'TEMPLATE', key: 'eventName', value: 'sign_up' },
+      { type: 'LIST', key: 'eventSettingsTable', list: [{ type: 'MAP', map: [
+        { type: 'TEMPLATE', key: 'parameter', value: name }, { type: 'TEMPLATE', key: 'parameterValue', value: 'x' }] }] },
+    ],
+  });
+  const duplicates = (...tags) => audit({ containerVersion: { tag: tags } }).findings.filter(f => f.rule === 'duplicate-tag');
+  assert.strictEqual(duplicates(tag('1', 'plan'), tag('2', 'method')).length, 0);
+  assert.strictEqual(duplicates(tag('1', 'plan'), tag('2', 'plan')).length, 1);
+});
