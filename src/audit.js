@@ -34,8 +34,10 @@ function normalizeParams(params = []) {
   const out = {};
   for (const p of params) {
     if (!p || !p.key) continue;
-    if (p.type === 'list') out[p.key] = (p.list || []).map(i => normalizeParams(i.map || [])).map(o => JSON.stringify(o)).sort();
-    else if (p.type === 'map') out[p.key] = normalizeParams(p.map || []);
+    // GTM exports write "LIST" / "MAP", the GTM API writes "list" / "map"
+    const type = String(p.type || '').toLowerCase();
+    if (type === 'list') out[p.key] = (p.list || []).map(i => JSON.stringify(i.map ? normalizeParams(i.map) : i.value ?? '')).sort();
+    else if (type === 'map') out[p.key] = normalizeParams(p.map || []);
     else out[p.key] = String(p.value ?? '').trim();
   }
   return Object.keys(out).sort().reduce((a, k) => ((a[k] = out[k]), a), {});
