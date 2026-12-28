@@ -102,6 +102,6 @@ npm test
 
 ## Auteure
 
-**Yasmine Makia** — Digital Product Owner & développeuse full stack, à la croisée du web, de la data et du marketing.
+**Yasmine Makia** — Data Analyst : tracking, GA4/GTM, RAG & LLM. Ancienne développeuse full stack.
 
 Licence MIT.
